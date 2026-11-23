@@ -151,3 +151,53 @@ Le positionnement de Brest est particulièrement intéressant concernant l'effic
 **Conclusion :** Brest présente un profil offensif atypique sur cette saison. Alors que le volume de tirs est systématiquement supérieur à domicile pour les équipes du championnat, Brest conserve presque le même nombre de tirs cadrés en déplacement malgré une diminution de son volume de tirs. Cette capacité à maintenir son nombre de tirs cadrés, associée à une meilleure précision et à une conversion supérieure, contribue à expliquer pourquoi Brest marque davantage à l'extérieur.
 
 **Limites :** ces statistiques décrivent les différences de performance, mais ne permettent pas d'en déterminer les causes tactiques. L'absence de données sur la qualité des occasions, les positions de tir et les situations de jeu limite notamment l'interprétation de l'efficacité offensive.
+
+
+### Évolution des performances du Stade Brestois au cours de la saison
+
+L'analyse chronologique des 34 rencontres du Stade Brestois permet d'identifier plusieurs phases distinctes dans ses performances. Ces variations doivent également être étudiées en tenant compte du niveau des adversaires rencontrés.
+
+#### Un début de saison encourageant
+
+Lors de ses huit premières rencontres, du 13 août au 8 octobre 2023, Brest obtient 15 points, soit une moyenne de 1,88 point par match. Le début de championnat est donc globalement positif, malgré quelques résultats irréguliers.
+
+#### Un passage difficile face à des équipes de haut niveau
+
+Entre le 22 octobre et le 5 novembre 2023, Brest enchaîne trois défaites consécutives contre Lille (0-1), le Paris Saint-Germain (2-3) et Monaco (0-2).
+
+L'équipe ne récolte aucun point sur cette séquence, avec deux buts marqués et six encaissés. Sa moyenne glissante sur cinq matchs atteint alors un point bas de 0,40 point par rencontre.
+
+Il est intéressant de constater que ces trois défaites sont survenues face à des équipes considérées comme faisant partie des meilleures du championnat.
+
+Ce contexte permet d'émettre une première hypothèse : les difficultés rencontrées par Brest à cette période pourraient être liées, au moins en partie, à la qualité de ses adversaires.
+
+#### Une période particulièrement performante entre fin novembre et début avril
+
+Entre le 26 novembre 2023 et le 7 avril 2024, Brest dispute 17 matchs et récolte 38 points, soit une moyenne de 2,24 points par match.
+
+Son bilan est particulièrement positif :
+- 11 victoires ;
+- 5 matchs nuls ;
+- 1 défaite.
+
+Cette moyenne est nettement supérieure à celle de l'ensemble de la saison, qui s'établit à 1,79 point par match. La moyenne glissante sur cinq rencontres atteint également un maximum de 2,60 points à plusieurs reprises consécutives, confirmant la régularité de cette période.
+
+#### Une fin de saison marquée par des difficultés contre des adversaires importants
+
+Sur les six dernières rencontres, du 14 avril au 19 mai 2024, Brest obtient huit points, soit 1,33 point par match.
+
+Son bilan est de deux victoires, deux matchs nuls et deux défaites. Les deux défaites sont concédées contre Lyon (3-4) et Monaco (0-2), deux équipes parmi les meilleures du championnat.
+
+Ce résultat mérite d'être nuancé : Brest parvient tout de même à obtenir huit points sur les quatre autres rencontres, avec notamment des victoires contre Rennes et Toulouse.
+
+La baisse de performance en fin de saison pourrait donc, là encore, être liée en partie aux confrontations contre des adversaires de haut niveau.
+
+#### Conclusion et hypothèse à approfondir
+
+La saison du Stade Brestois est marquée par une longue période de performances élevées entre fin novembre et début avril, encadrée par un passage difficile à l'automne et une fin de saison moins performante.
+
+Une hypothèse intéressante ressort de cette première analyse : Brest aurait davantage de difficultés à obtenir des résultats positifs face aux meilleures équipes du championnat. Les trois défaites consécutives de l'automne et les deux défaites de fin de saison concernent toutes des adversaires de premier plan.
+
+Cette hypothèse reste à vérifier statistiquement. Une comparaison des résultats de Brest contre les équipes les mieux classées et contre les autres formations permettra de déterminer si cette tendance est réellement significative.
+
+**Limites de l'analyse :** les résultats chronologiques permettent d'identifier des périodes de performance, mais ne suffisent pas à expliquer leurs causes. Le niveau des adversaires constitue une piste d'explication qui nécessite une analyse comparative spécifique.

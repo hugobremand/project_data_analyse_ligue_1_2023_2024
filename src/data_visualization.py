@@ -101,6 +101,60 @@ def plot_teams_nb_shoot_on_target(nb_shoots_on_target):
     plt.show()
     
     
+def plot_team_temporal_performance(temporal_data, team_name, save_path=None):
+    """
+    Affiche les points obtenus à chaque match, la moyenne glissante
+    sur cinq matchs et la moyenne de points sur la saison.
+    """
 
+    season_average = temporal_data["points"].mean()
+
+    fig, ax = plt.subplots(figsize=(14, 6))
+
+    ax.bar(
+        temporal_data["numero_match"],
+        temporal_data["points"],
+        label="Points par match",
+        alpha=0.5
+    )
+
+    ax.plot(
+        temporal_data["numero_match"],
+        temporal_data["moyenne_points_5_matchs"],
+        marker="o",
+        label="Moyenne glissante (5 matchs)"
+    )
+
+    ax.axhline(
+        season_average,
+        linestyle="--",
+        label=f"Moyenne de la saison ({season_average:.2f})"
+    )
+
+    tick_positions = temporal_data["numero_match"].iloc[::2]
+    tick_labels = temporal_data["date_match"].iloc[::2].dt.strftime("%d/%m")
+
+    ax.set_xticks(tick_positions)
+    ax.set_xticklabels(tick_labels, rotation=45, ha="right")
+
+    ax.set_title(f"Évolution des performances du {team_name} - Saison 2023/2024")
+    ax.set_xlabel("Date du match")
+    ax.set_ylabel("Points obtenus")
+    ax.set_ylim(0, 3.2)
+
+    ax.legend()
+    ax.grid(axis="y", alpha=0.3)
+
+    plt.tight_layout()
+
+    if save_path is not None:
+        from pathlib import Path
+
+        save_path = Path(save_path)
+        save_path.parent.mkdir(parents=True, exist_ok=True)
+
+        fig.savefig(save_path, dpi=300, bbox_inches="tight")
+
+    plt.show()
 
 

@@ -30,6 +30,8 @@ from analyses.home_away import (
     home_away_offensive_comparison_by_team
 )
 
+from analyses.temporal import team_temporal_performance
+
 
 def main():
     """
@@ -142,6 +144,14 @@ def main():
         "Équipes ayant une meilleure conversion à l'extérieur :",
         (comparison["ecart_conversion"] > 0).sum()
     )
+    
+    print("\n" + "=" * 50)
+    print("ÉVOLUTION DES PERFORMANCES DE BREST")
+    print("=" * 50)
+
+    temporal_analysis = team_temporal_performance(dataset, "Brest")
+
+    print(temporal_analysis.to_string(index=False))
 
 
 if __name__ == "__main__":

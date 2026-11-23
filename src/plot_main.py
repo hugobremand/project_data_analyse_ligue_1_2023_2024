@@ -11,12 +11,15 @@ from analyses.defensive import nb_goals_conceded_by_team
 
 from analyses.results import goals_difference_by_team
 
+from analyses.temporal import team_temporal_performance
+
 from data_visualization import (
     plot_team_goals,
     plot_team_goals_difference,
     plot_teams_nb_shoot,
     plot_teams_nb_shoot_on_target,
-    plot_goals_games_by_team
+    plot_goals_games_by_team,
+    plot_team_temporal_performance
 )
 
 
@@ -55,6 +58,14 @@ def main():
     shots_on_target = nb_shoots_on_target_by_game_by_team(dataset)
 
     plot_teams_nb_shoot_on_target(shots_on_target)
+    
+    temporal_data = team_temporal_performance(dataset, "Brest")
+
+    plot_team_temporal_performance(
+        temporal_data,
+        "Brest",
+        save_path="reports/figures/evolution_performances_brest.png"
+    )
 
 
 if __name__ == "__main__":
