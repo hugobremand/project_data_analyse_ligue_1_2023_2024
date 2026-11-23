@@ -261,6 +261,168 @@ def nb_shoots_on_target_by_game_by_team(dataset):
 
 
 
+def shoot_accuracy_by_team(dataset):
+    """
+    Calculate the shooting accuracy percentage for each team.
+
+    Parameters:
+    dataset (pd.DataFrame): The dataset containing match information.
+
+    Returns:
+    pd.Series: Shooting accuracy percentage by team.
+    """
+
+    home_shots = dataset.groupby("equipe_domicile")["tirs_domicile"].sum()
+    away_shots = dataset.groupby("equipe_exterieur")["tirs_exterieur"].sum()
+
+    home_shots_on_target = dataset.groupby("equipe_domicile")["tirs_cadres_domicile"].sum()
+    away_shots_on_target = dataset.groupby("equipe_exterieur")["tirs_cadres_exterieur"].sum()
+
+    total_shots = home_shots + away_shots
+    total_shots_on_target = home_shots_on_target + away_shots_on_target
+
+    accuracy = (total_shots_on_target / total_shots) * 100
+
+    return accuracy.round(2).sort_values(ascending=False)
+
+
+def league_average_shoot_accuracy(dataset):
+    accuracy = shoot_accuracy_by_team(dataset)
+    return round(accuracy.mean(), 2)
+
+
+def shot_conversion_rate_by_team(dataset):
+    home_goals = dataset.groupby("equipe_domicile")["buts_domicile"].sum()
+    away_goals = dataset.groupby("equipe_exterieur")["buts_exterieur"].sum()
+
+    home_shots = dataset.groupby("equipe_domicile")["tirs_domicile"].sum()
+    away_shots = dataset.groupby("equipe_exterieur")["tirs_exterieur"].sum()
+
+    total_goals = home_goals + away_goals
+    total_shots = home_shots + away_shots
+
+    conversion_rate = (total_goals / total_shots) * 100
+
+    return conversion_rate.round(2).sort_values(ascending=False)
+
+
+def league_average_shoot_conversion_rate(dataset):
+    conversion = shot_conversion_rate_by_team(dataset)
+    return round(conversion.mean(), 2)
+
+
+def home_away_offensive_comparison(dataset, team):
+    home_matches = dataset[dataset["equipe_domicile"] == team]
+    away_matches = dataset[dataset["equipe_exterieur"] == team]
+
+    def calculate_stats(matches, goals_col, shots_col, shots_target_col):
+        nb_matches = len(matches)
+
+        if nb_matches == 0:
+            raise ValueError("Aucun match trouvé pour cette équipe.")
+
+        total_goals = matches[goals_col].sum()
+        total_shots = matches[shots_col].sum()
+        total_shots_target = matches[shots_target_col].sum()
+
+        return {
+            "Nombre de matchs": nb_matches,
+            "Buts marqués": total_goals,
+            "Buts par match": total_goals / nb_matches,
+            "Tirs par match": total_shots / nb_matches,
+            "Tirs cadrés par match": total_shots_target / nb_matches,
+            "Précision des tirs (%)": total_shots_target / total_shots * 100,
+            "Conversion des tirs (%)": total_goals / total_shots * 100
+        }
+
+    home_stats = calculate_stats(
+        home_matches,
+        "buts_domicile",
+        "tirs_domicile",
+        "tirs_cadres_domicile"
+    )
+
+    away_stats = calculate_stats(
+        away_matches,
+        "buts_exterieur",
+        "tirs_exterieur",
+        "tirs_cadres_exterieur"
+    )
+
+    comparison = pd.DataFrame({
+        "Domicile": home_stats,
+        "Extérieur": away_stats
+    }).T
+
+    return comparison.round(2)
+
+
+def home_away_offensive_comparison_by_team(dataset):
+
+    home = dataset.groupby("equipe_domicile").agg(
+        matchs=("date_match", "count"),
+        buts=("buts_domicile", "sum"),
+        tirs=("tirs_domicile", "sum"),
+        tirs_cadres=("tirs_cadres_domicile", "sum")
+    )
+
+    away = dataset.groupby("equipe_exterieur").agg(
+        matchs=("date_match", "count"),
+        buts=("buts_exterieur", "sum"),
+        tirs=("tirs_exterieur", "sum"),
+        tirs_cadres=("tirs_cadres_exterieur", "sum")
+    )
+
+    home.columns = [f"{col}_domicile" for col in home.columns]
+    away.columns = [f"{col}_exterieur" for col in away.columns]
+
+    comparison = pd.concat([home, away], axis=1)
+
+    # Moyennes par match
+    for location in ["domicile", "exterieur"]:
+        comparison[f"buts_par_match_{location}"] = (
+            comparison[f"buts_{location}"] /
+            comparison[f"matchs_{location}"]
+        )
+
+        comparison[f"tirs_par_match_{location}"] = (
+            comparison[f"tirs_{location}"] /
+            comparison[f"matchs_{location}"]
+        )
+
+        comparison[f"tirs_cadres_par_match_{location}"] = (
+            comparison[f"tirs_cadres_{location}"] /
+            comparison[f"matchs_{location}"]
+        )
+
+        comparison[f"precision_{location}"] = (
+            comparison[f"tirs_cadres_{location}"] /
+            comparison[f"tirs_{location}"] * 100
+        )
+
+        comparison[f"conversion_{location}"] = (
+            comparison[f"buts_{location}"] /
+            comparison[f"tirs_{location}"] * 100
+        )
+
+    # Écarts entre extérieur et domicile
+    for indicator in [
+        "buts_par_match",
+        "tirs_par_match",
+        "tirs_cadres_par_match",
+        "precision",
+        "conversion"
+    ]:
+        comparison[f"ecart_{indicator}"] = (
+            comparison[f"{indicator}_exterieur"] -
+            comparison[f"{indicator}_domicile"]
+        )
+
+    return comparison.sort_values(
+        "ecart_conversion",
+        ascending=False
+    )
+
 
 print("==================================")
 print("Nombre de matchs joués par Brest dans la saison :", nb_games(dataset, "Brest"))
@@ -293,55 +455,116 @@ print("Nombre total de buts concédés par équipe:")
 print(nb_goals_conceded_by_team(dataset))
 
 
+print("==================================")
+print("Différence de buts par équipe:")
+print(goals_difference_by_team(dataset))
+
+
+print("==================================")
+print("Précision des tirs par équipe :")
+print(shoot_accuracy_by_team(dataset))
+
+print("==================================")
+print("Moyenne de précision de la Ligue 1 :")
+print(league_average_shoot_accuracy(dataset), "%")
+
+print("==================================")
+print("Moyenne de tirs convertis par équipe :")
+print(shot_conversion_rate_by_team(dataset), "%")
+
+print("==================================")
+print("Moyenne de précision de la Ligue 1 :")
+print(league_average_shoot_conversion_rate(dataset), "%")
+
+
+comparison = home_away_offensive_comparison(dataset, "Brest")
+
+print("Comparaison offensive du Stade Brestois :")
+print(comparison)
+
+
+comparison = home_away_offensive_comparison_by_team(dataset)
+
+columns = [
+    "buts_par_match_domicile",
+    "buts_par_match_exterieur",
+    "ecart_buts_par_match",
+    "tirs_par_match_domicile",
+    "tirs_par_match_exterieur",
+    "tirs_cadres_par_match_domicile",
+    "tirs_cadres_par_match_exterieur",
+    "ecart_precision",
+    "conversion_domicile",
+    "conversion_exterieur",
+    "ecart_conversion"
+]
+
+print(comparison[columns].round(2).to_string())
+
+print("\nBILAN DU CHAMPIONNAT")
+
+print(
+    "Équipes marquant davantage à l'extérieur :",
+    (comparison["ecart_buts_par_match"] > 0).sum()
+)
+
+print(
+    "Équipes ayant une meilleure précision à l'extérieur :",
+    (comparison["ecart_precision"] > 0).sum()
+)
+
+print(
+    "Équipes ayant une meilleure conversion à l'extérieur :",
+    (comparison["ecart_conversion"] > 0).sum()
+)
+
 # --------------------------------------------------
 # CREATION DES GRAPHIQUES POUR LES BUTS MARQUÉS ET CONCÉDÉS PAR ÉQUIPE
 # --------------------------------------------------
 
-goals_scored = nb_goals_by_team(dataset)
-goals_conceded = nb_goals_conceded_by_team(dataset)
+# goals_scored = nb_goals_by_team(dataset)
+# goals_conceded = nb_goals_conceded_by_team(dataset)
 
-plot_team_goals(
-    goals_scored,
-    goals_conceded
-)
+# plot_team_goals(
+#     goals_scored,
+#     goals_conceded
+# )
 
 
-print("==================================")
-print("Différence de buts par équipe:")
-print(goals_difference_by_team(dataset))
+
 
 
 # --------------------------------------------------
 # CREATION DU GRAPHIQUES POUR LA DIFFERENCE DE BUTS PAR ÉQUIPE
 # --------------------------------------------------
 
-goals_difference = goals_difference_by_team(dataset)
+# goals_difference = goals_difference_by_team(dataset)
 
-plot_team_goals_difference(goals_difference)
+# plot_team_goals_difference(goals_difference)
 
 
 # --------------------------------------------------
 # CREATION DU GRAPHIQUES POUR LE NOMBRE DE BUTS MOYEN PAR MATCH PAR ÉQUIPE
 # --------------------------------------------------
 
-goals_per_game = nb_goals_by_game_by_team(dataset)
+# goals_per_game = nb_goals_by_game_by_team(dataset)
 
-plot_goals_games_by_team(goals_per_game)
+# plot_goals_games_by_team(goals_per_game)
 
 
 # --------------------------------------------------
 # CREATION DU GRAPHIQUES POUR LE NOMBRE DE TIRS PAR ÉQUIPE PAR MATCH
 # --------------------------------------------------
 
-nb_shoots = nb_shoots_by_game_by_team(dataset)
+# nb_shoots = nb_shoots_by_game_by_team(dataset)
 
-plot_teams_nb_shoot(nb_shoots)
+# plot_teams_nb_shoot(nb_shoots)
 
 
 # --------------------------------------------------
 # CREATION DU GRAPHIQUES POUR LE NOMBRE DE TIRS CADRÉS PAR ÉQUIPE PAR MATCH
 # --------------------------------------------------
 
-nb_shoots_on_target = nb_shoots_on_target_by_game_by_team(dataset)
+# nb_shoots_on_target = nb_shoots_on_target_by_game_by_team(dataset)
 
-plot_teams_nb_shoot_on_target(nb_shoots_on_target)
+# plot_teams_nb_shoot_on_target(nb_shoots_on_target)
