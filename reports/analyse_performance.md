@@ -201,3 +201,59 @@ Une hypothèse intéressante ressort de cette première analyse : Brest aurait d
 Cette hypothèse reste à vérifier statistiquement. Une comparaison des résultats de Brest contre les équipes les mieux classées et contre les autres formations permettra de déterminer si cette tendance est réellement significative.
 
 **Limites de l'analyse :** les résultats chronologiques permettent d'identifier des périodes de performance, mais ne suffisent pas à expliquer leurs causes. Le niveau des adversaires constitue une piste d'explication qui nécessite une analyse comparative spécifique.
+
+### Performances selon le niveau des adversaires
+
+Afin de déterminer si Brest a réellement rencontré davantage de difficultés contre les meilleures équipes du championnat, ses résultats ont été comparés selon le classement final de ses adversaires.
+
+Les six adversaires les mieux classés parmi les autres équipes de Ligue 1 ont été retenus : Paris SG, Monaco, Lille, Nice, Lyon et Lens. Les onze autres formations constituent le second groupe.
+
+Les résultats font apparaître un écart important entre les deux catégories.
+
+**Contre les six meilleurs adversaires**, Brest dispute 12 rencontres et obtient seulement 10 points, soit 0,83 point par match. Son bilan est de deux victoires, quatre matchs nuls et six défaites. Il marque 12 buts et en encaisse 18.
+
+**Contre les onze autres adversaires**, Brest dispute 22 rencontres et récolte 51 points, soit 2,32 points par match. Son bilan est de 15 victoires, six matchs nuls et une seule défaite. Il inscrit 41 buts et en encaisse seulement 16.
+
+Cette différence se retrouve dans les performances offensives et défensives. Brest marque en moyenne un but par match contre les six meilleurs adversaires, contre 1,86 contre les autres équipes. Défensivement, il encaisse respectivement 1,50 et 0,73 but par match.
+
+La différence de buts moyenne est également révélatrice : -0,50 par match contre les six meilleurs adversaires, contre +1,14 contre les autres formations.
+
+**Conclusion :** les résultats confirment que Brest a rencontré des difficultés nettement plus importantes face aux équipes les mieux classées. Cette tendance concerne aussi bien sa capacité à marquer que sa capacité à limiter les buts encaissés. À l'inverse, Brest a affiché une très grande régularité contre les autres équipes, avec seulement une défaite en 22 rencontres.
+
+Cette analyse confirme l'hypothèse formulée lors de l'étude chronologique de la saison : les confrontations contre les meilleures équipes ont constitué un point de difficulté pour le Stade Brestois en 2023-2024.
+
+**Limites :** cette comparaison repose sur le classement final des adversaires et sur un échantillon de 12 rencontres contre les six meilleures équipes, contre 22 contre les autres. Elle met en évidence une association entre le niveau final de l'adversaire et les performances de Brest, sans démontrer à elle seule les raisons de cet écart.
+
+### Analyse du volume de tirs concédés par le Stade Brestois
+
+L'analyse des statistiques défensives permet de mieux comprendre la solidité du Stade Brestois durant la saison 2023-2024.
+
+Avec 34 buts encaissés en 34 rencontres, soit une moyenne d'un but par match, Brest termine troisième meilleure défense ex æquo avec Lille, derrière Nice et le Paris Saint-Germain.
+
+L'étude du volume de tirs concédés confirme cette solidité. Brest ne permet à ses adversaires de tenter que 10,53 tirs par match, contre 12,76 en moyenne pour les équipes de Ligue 1. Il possède ainsi le deuxième plus faible volume de tirs concédés du championnat.
+
+Cette tendance se retrouve également pour les tirs cadrés. Brest en concède 3,94 par match, contre 4,57 en moyenne dans le championnat, ce qui le place à la quatrième position.
+
+Une observation complémentaire concerne la proportion de tirs adverses cadrés. Celle-ci atteint environ 37,42 % pour Brest, contre un ratio global estimé à 35,82 % pour la Ligue 1 à partir des moyennes affichées. Les adversaires de Brest cadrent donc légèrement plus souvent leurs tirs, proportionnellement à leur volume de tentatives.
+
+**Conclusion :** Brest présente une défense particulièrement performante dans la limitation du volume offensif adverse. Il concède peu de tirs et figure parmi les meilleures équipes du championnat concernant les tirs cadrés subis. La proportion légèrement supérieure de tirs cadrés ne remet pas en cause ce constat général.
+
+**Limites :** ces statistiques ne permettent pas de mesurer directement la qualité des occasions concédées ni d'identifier les mécanismes tactiques qui expliquent cette capacité à limiter les tirs adverses.
+
+### Efficacité défensive face aux tirs cadrés adverses
+
+Après avoir étudié le volume de tirs concédés, il est nécessaire d'analyser la proportion de tirs cadrés adverses qui se transforment en buts.
+
+Le Stade Brestois présente un taux de conversion adverse de 25,37 %, ce qui le place au deuxième rang du championnat, derrière le Paris Saint-Germain (21,85 %). La moyenne des équipes de Ligue 1 s'établit à 29,51 %.
+
+L'écart de Brest atteint donc -4,14 points de pourcentage par rapport à la moyenne du championnat.
+
+Ce résultat complète les observations précédentes. Brest concède seulement 10,53 tirs par match, contre 12,76 en moyenne en Ligue 1. Il limite également les tirs cadrés à 3,94 par match, contre 4,57 pour le championnat.
+
+Sa défense se distingue donc sur deux dimensions : la limitation du volume de tirs adverses et la faible proportion de tirs cadrés transformés en buts.
+
+Cette performance est également cohérente avec son bilan global de 34 buts encaissés en 34 rencontres, soit un but par match. Brest termine ainsi troisième meilleure défense ex æquo avec Lille.
+
+**Conclusion :** la défense du Stade Brestois figure parmi les plus performantes du championnat. Elle se caractérise par un faible volume de tirs concédés et par un taux de conversion adverse particulièrement bas. Cette solidité reste néanmoins relative au niveau des adversaires, Brest ayant encaissé davantage de buts face aux six équipes les mieux classées.
+
+**Limites :** le taux de conversion des tirs cadrés ne permet pas d'isoler la performance du gardien. Il dépend également de la qualité des tirs, des positions de frappe et des situations de jeu. Les données disponibles ne permettent pas de distinguer ces différents facteurs.

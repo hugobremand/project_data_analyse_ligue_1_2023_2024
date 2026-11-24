@@ -13,7 +13,10 @@ from analyses.offensive import (
 
 from analyses.defensive import (
     nb_goals_conceded_by_team,
-    nb_goals_conceded_by_game_by_team
+    nb_goals_conceded_by_game_by_team,
+    nb_shots_conceded_by_game_by_team,
+    nb_shots_on_target_conceded_by_game_by_team,
+    opponent_shot_conversion_by_team
 )
 
 from analyses.results import (
@@ -31,6 +34,12 @@ from analyses.home_away import (
 )
 
 from analyses.temporal import team_temporal_performance
+
+from analyses.opponent_analysis import (
+    league_standings,
+    top_opponents_by_final_standings,
+    team_performance_by_opponent_level
+)
 
 
 def main():
@@ -101,6 +110,30 @@ def main():
 
     print("\nNombre moyen de buts encaissés par match :")
     print(nb_goals_conceded_by_game_by_team(dataset))
+    
+    print("\nNombre moyen de tirs concédés par match :")
+
+    shots_conceded = nb_shots_conceded_by_game_by_team(dataset)
+    print(shots_conceded)
+
+    print("\nMoyenne Ligue 1 :")
+    print(round(shots_conceded.mean(), 2))
+
+    print("\nNombre moyen de tirs cadrés concédés par match :")
+
+    shots_on_target_conceded = nb_shots_on_target_conceded_by_game_by_team(dataset)
+    print(shots_on_target_conceded)
+
+    print("\nMoyenne Ligue 1 :")
+    print(round(shots_on_target_conceded.mean(), 2))
+    
+    print("\nTaux de conversion des tirs cadrés adverses :")
+
+    opponent_conversion = opponent_shot_conversion_by_team(dataset)
+    print(opponent_conversion)
+
+    print("\nMoyenne Ligue 1 :")
+    print(round(opponent_conversion.mean(), 2), "%")
 
     print("\n" + "=" * 50)
     print("ANALYSE DOMICILE / EXTÉRIEUR")
@@ -152,6 +185,36 @@ def main():
     temporal_analysis = team_temporal_performance(dataset, "Brest")
 
     print(temporal_analysis.to_string(index=False))
+    
+    print("\n" + "=" * 50)
+    print("ANALYSE DES PERFORMANCES SELON LE NIVEAU DES ADVERSAIRES")
+    print("=" * 50)
+
+    # Calcul du classement final du championnat
+    standings = league_standings(dataset)
+
+    print("\nClassement final de la Ligue 1 :")
+    print(standings.to_string())
+
+    # Identification des six meilleurs adversaires de Brest
+    top_opponents = top_opponents_by_final_standings(
+        dataset,
+        "Brest",
+        top_n=6
+    )
+
+    print("\nLes six adversaires les mieux classés de Brest :")
+    print(", ".join(top_opponents))
+
+    # Comparaison des performances de Brest selon le niveau adverse
+    opponent_comparison = team_performance_by_opponent_level(
+        dataset,
+        "Brest",
+        top_opponents
+    )
+
+    print("\nPerformances de Brest selon le niveau des adversaires :")
+    print(opponent_comparison.to_string())
 
 
 if __name__ == "__main__":
