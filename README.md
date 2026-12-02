@@ -2,59 +2,65 @@
 
 ## Présentation du projet
 
-Ce projet porte sur l'analyse des performances du Stade Brestois lors de la saison 2023-2024 de Ligue 1. Il a pour objectif de dépasser la simple lecture du classement final afin de mieux comprendre les caractéristiques de la saison : production offensive, solidité défensive, différences entre les matchs à domicile et à l'extérieur, évolution des résultats et performances selon le niveau des adversaires.
+Pour ce projet, j'ai choisi d'étudier la saison 2023-2024 du Stade Brestois en Ligue 1.
 
-L'analyse est réalisée principalement avec **Python et Pandas**. Les résultats sont documentés dans un rapport Markdown et illustrés par des graphiques produits avec Matplotlib.
+L'idée était d'aller un peu plus loin que le classement final et de comprendre ce qui a marqué cette saison : les performances offensives et défensives, les différences entre les matchs à domicile et à l'extérieur, l'évolution des résultats au fil des journées ou encore les performances face aux équipes les mieux classées.
+
+J'ai réalisé cette analyse principalement avec **Python et Pandas**. Les résultats sont présentés dans un rapport Markdown et accompagnés de graphiques réalisés avec Matplotlib.
 
 ## Problématique
 
 Quelles caractéristiques expliquent la troisième place du Stade Brestois en Ligue 1 lors de la saison 2023-2024 ?
 
-L'étude s'organise autour de plusieurs questions :
+Pour répondre à cette question, je me suis intéressé à plusieurs aspects :
 
-- Quel est le niveau offensif et défensif de Brest par rapport aux autres équipes ?
-- Son efficacité offensive varie-t-elle entre les matchs à domicile et à l'extérieur ?
-- Comment ses performances évoluent-elles au fil de la saison ?
-- Ses résultats sont-ils différents contre les équipes les mieux classées et contre les autres formations ?
+- Comment Brest se situe-t-il par rapport aux autres équipes sur le plan offensif et défensif ?
+- Son efficacité offensive est-elle différente à domicile et à l'extérieur ?
+- Comment ses résultats évoluent-ils au cours de la saison ?
+- Brest obtient-il des résultats différents contre les équipes les mieux classées et les autres formations ?
 
 ## Données utilisées
 
-Le jeu de données contient les **306 rencontres** de Ligue 1 disputées lors de la saison 2023-2024, soit 18 équipes et 34 matchs par équipe.
+L'analyse repose sur les **306 matchs de Ligue 1 de la saison 2023-2024**, avec 18 équipes et 34 rencontres par équipe.
 
 Source : [DataHub — French Ligue 1, saison 2023-2024](https://datahub.io/football/french-ligue-1/_r/-/season-2324.csv).
 
-Les données comprennent notamment les dates, les équipes, les scores, les résultats, les tirs, les tirs cadrés, les fautes, les corners et les cartons. La colonne relative à l'arbitre, entièrement vide dans le fichier source, a été écartée lors de la préparation.
+Le fichier contient notamment les dates des matchs, les équipes, les scores, les résultats, les tirs, les tirs cadrés, les fautes, les corners et les cartons.
 
-Deux versions du jeu de données sont conservées dans le projet :
+La colonne concernant les arbitres étant entièrement vide dans le fichier source, je l'ai supprimée lors du nettoyage.
 
-- `data/raw/season-2324.csv` : fichier source brut.
-- `data/processed/season_23_24_cleaning.csv` : fichier nettoyé et utilisé par les analyses.
+J'ai conservé deux versions du jeu de données :
+
+- `data/raw/season-2324.csv` : le fichier source.
+- `data/processed/season_23_24_cleaning.csv` : le fichier nettoyé utilisé pour les analyses.
 
 ## Principaux résultats
 
-Le Stade Brestois termine **3e de Ligue 1 avec 61 points**, après 17 victoires, 10 matchs nuls et 7 défaites. Il inscrit 53 buts, en encaisse 34 et termine avec une différence de buts de +19.
+Le Stade Brestois termine **3e de Ligue 1 avec 61 points**, après 17 victoires, 10 matchs nuls et 7 défaites.
 
-Les analyses réalisées mettent en évidence plusieurs caractéristiques de sa saison :
+L'équipe inscrit 53 buts, en encaisse 34 et termine la saison avec une différence de buts de +19.
 
-- **Une production offensive élevée :** Brest inscrit 53 buts, soit le 3e total le plus élevé du championnat, à égalité avec Rennes. Son taux de conversion des tirs atteint 11,00 %, contre 10,46 % pour la moyenne arithmétique des taux des 18 équipes.
-- **Une défense solide :** Brest encaisse 34 buts. Il concède en moyenne 10,53 tirs par match, contre 12,76 pour la moyenne des équipes, et 3,94 tirs cadrés par match, contre 4,57.
-- **Une efficacité offensive supérieure à l'extérieur :** Brest marque 1,65 but par match à l'extérieur contre 1,47 à domicile. Son taux de conversion est respectivement de 13,08 % et 9,33 %. À domicile, il tente toutefois davantage de tirs.
-- **Une dynamique de saison contrastée :** entre le 26 novembre 2023 et le 7 avril 2024, Brest obtient 38 points en 17 matchs, soit 2,24 points par rencontre. Il connaît un passage difficile à l'automne et une fin de saison moins performante.
-- **Une forte régularité contre les équipes moins bien classées :** Brest récolte 51 points sur 66 possibles contre les onze équipes classées de la 8e à la 18e place, avec une seule défaite en 22 matchs. Contre les six adversaires les mieux classés parmi les autres clubs, il obtient 10 points en 12 matchs.
+Quelques résultats ressortent de l'analyse :
 
-Ces résultats sont descriptifs. Ils caractérisent les performances observées pendant cette saison, mais ne démontrent pas à eux seuls les causes tactiques ou sportives de ces performances.
+- **Une attaque parmi les meilleures du championnat :** Brest inscrit 53 buts, soit le 3e total le plus élevé, à égalité avec Rennes. Son taux de conversion des tirs atteint 11,00 %, contre 10,46 % pour la moyenne arithmétique des taux des 18 équipes.
+- **Une défense solide :** Brest encaisse 34 buts. L'équipe concède en moyenne 10,53 tirs par match, contre 12,76 pour la moyenne des équipes, et 3,94 tirs cadrés par match, contre 4,57.
+- **Une meilleure efficacité offensive à l'extérieur :** Brest marque 1,65 but par match à l'extérieur, contre 1,47 à domicile. Son taux de conversion est également plus élevé à l'extérieur, avec 13,08 % contre 9,33 %. À domicile, l'équipe tente toutefois davantage de tirs.
+- **Une saison avec des périodes plus ou moins réussies :** entre le 26 novembre 2023 et le 7 avril 2024, Brest obtient 38 points en 17 matchs, soit 2,24 points par rencontre. L'équipe connaît un passage plus difficile à l'automne, puis une fin de saison moins performante.
+- **Des résultats particulièrement réguliers contre les équipes moins bien classées :** Brest récolte 51 points sur 66 possibles contre les onze équipes classées de la 8e à la 18e place, avec une seule défaite en 22 matchs. Contre les six adversaires les mieux classés parmi les autres clubs, l'équipe obtient 10 points en 12 matchs.
+
+Ces chiffres permettent de mieux décrire la saison de Brest. Ils ne suffisent cependant pas à expliquer toutes les raisons sportives ou tactiques de ces performances.
 
 ## Méthodologie
 
-Le projet suit les grandes étapes d'une démarche d'analyse de données :
+J'ai organisé le projet en plusieurs étapes, de la découverte des données jusqu'à l'analyse des résultats.
 
-1. **Inventaire des données** : examen de la structure du fichier, des types de variables, des valeurs manquantes et des doublons.
-2. **Préparation** : nettoyage et harmonisation des données, puis sauvegarde d'un fichier traité.
-3. **Analyse exploratoire et calcul d'indicateurs** : agrégations par équipe, calcul des moyennes par match, des taux de précision et de conversion, et comparaison de groupes.
-4. **Visualisation** : création de graphiques pour faciliter la comparaison des équipes et la lecture des tendances.
-5. **Interprétation** : formulation de constats, conclusions et limites à partir des résultats calculés.
+1. **Inventaire des données** : découverte du fichier, de ses colonnes, de ses types de variables, des valeurs manquantes et des doublons.
+2. **Nettoyage et préparation** : traitement des données et création d'un fichier propre pour les analyses.
+3. **Analyse exploratoire** : calcul des indicateurs par équipe, des moyennes par match, des taux de précision et de conversion, puis comparaison de différents groupes.
+4. **Visualisation** : création de graphiques pour comparer les équipes et suivre les performances de Brest.
+5. **Interprétation** : analyse des résultats obtenus et mise en évidence des principaux constats.
 
-Pour les comparaisons de moyennes de championnat, le rapport précise la méthode employée lorsque cela est nécessaire. Par exemple, certaines moyennes correspondent à la moyenne arithmétique des indicateurs calculés pour chaque équipe ; elles ne doivent pas être confondues avec un ratio global calculé sur l'ensemble des tirs ou des matchs.
+Pour certaines comparaisons, j'ai utilisé la moyenne arithmétique des indicateurs calculés pour chaque équipe. Cette méthode est différente d'un ratio calculé directement à partir de l'ensemble des tirs ou des matchs. La distinction est précisée dans le rapport lorsque cela est nécessaire.
 
 ## Structure du dépôt
 
@@ -93,17 +99,17 @@ Pour les comparaisons de moyennes de championnat, le rapport précise la méthod
 
 ### Rôle des principaux modules
 
-- `src/data_inventory.py` : inspection initiale du jeu de données.
-- `src/data_cleaning.py` : nettoyage, préparation et chargement du jeu de données traité.
-- `src/data_exploratory.py` : exploration générale des données.
-- `src/analyses/` : fonctions de calcul regroupées par thème (offensif, défensif, résultats, domicile/extérieur, temporel et niveau des adversaires).
-- `src/data_visualization.py` : fonctions de création des graphiques.
-- `src/main.py` : exécution des analyses statistiques.
-- `src/plot_main.py` : exécution des visualisations.
+- `src/data_inventory.py` : découverte et inspection du jeu de données.
+- `src/data_cleaning.py` : nettoyage, préparation et chargement des données.
+- `src/data_exploratory.py` : exploration générale du dataset.
+- `src/analyses/` : fonctions d'analyse regroupées par thème (offensif, défensif, résultats, domicile/extérieur, évolution de la saison et adversaires).
+- `src/data_visualization.py` : création des graphiques.
+- `src/main.py` : lancement des analyses statistiques.
+- `src/plot_main.py` : génération des visualisations.
 
 ## Installation et exécution
 
-Les commandes ci-dessous sont à lancer depuis la racine du dépôt.
+Les commandes suivantes sont à lancer depuis la racine du dépôt.
 
 ### 1. Créer et activer un environnement virtuel
 
@@ -138,16 +144,24 @@ python src/plot_main.py
 
 ## Rapport détaillé
 
-Le rapport complet, avec les analyses, les interprétations et les limites méthodologiques, est disponible ici : [`reports/analyse_performance_final.md`](reports/analyse_performance_final.md).
+Le rapport complet, avec les analyses et les interprétations, est disponible ici : [`reports/analyse_performance_final.md`](reports/analyse_performance_final.md).
 
 Les graphiques utilisés dans le rapport sont stockés dans `reports/figures/`.
 
 ## Limites de l'étude
 
-Cette analyse porte sur une seule saison et repose sur des statistiques agrégées au niveau des matchs et des équipes. Le jeu de données ne fournit pas toutes les informations qui permettraient d'expliquer les mécanismes de performance : qualité des occasions (expected goals ou xG), localisation des tirs, possession, pressing, séquences de jeu ou contribution individuelle des joueurs.
+Cette analyse porte uniquement sur la saison 2023-2024 et utilise des statistiques disponibles au niveau des matchs et des équipes.
 
-Les comparaisons selon le niveau des adversaires utilisent leur classement final. Les groupes étudiés sont donc définis rétrospectivement, et cette comparaison reste descriptive. De même, les différences observées entre domicile et extérieur ou entre périodes de la saison ne permettent pas, à elles seules, d'établir une relation de causalité.
+Certaines données auraient permis d'aller plus loin, comme les expected goals (xG), la localisation des tirs, la possession, le pressing, les séquences de jeu ou encore les statistiques individuelles des joueurs.
+
+Pour comparer les équipes selon leur niveau, j'ai utilisé leur classement final. Les groupes sont donc définis à partir des résultats de la saison, et non d'un classement connu avant les matchs. Ces comparaisons restent descriptives.
+
+De la même manière, les différences observées entre les matchs à domicile et à l'extérieur, ou entre les périodes de la saison, ne permettent pas à elles seules d'établir une relation de cause à effet.
 
 ## Pistes d'approfondissement
 
-Le projet pourrait être prolongé avec des données plus détaillées (xG, événements de match, données individuelles des joueurs) ou avec une exploitation SQL des données. Ces extensions ne sont pas nécessaires pour comprendre les résultats descriptifs présentés dans cette étude.
+Pour aller plus loin, le projet pourrait être complété avec des données plus détaillées, comme les xG, les événements de match ou les statistiques individuelles des joueurs.
+
+Une autre possibilité serait d'intégrer une partie SQL pour approfondir le travail sur les données.
+
+Ces pistes permettraient d'enrichir l'analyse, mais ne sont pas indispensables pour comprendre les résultats présentés dans ce projet.
