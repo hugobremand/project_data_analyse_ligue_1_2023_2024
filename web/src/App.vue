@@ -105,6 +105,7 @@ function scrollTo(id: string) {
             <div class="section-label light-label"><span>01 / A</span> LE MARQUEUR DE LA SAISON</div>
             <h2>Deux visages<br />selon l'adversaire.</h2>
             <p>La comparaison des résultats selon le classement final des adversaires fait apparaître un écart net. C'est l'enseignement central de cette étude.</p>
+            <p>La force de Brest réside dans sa capacité à obtenir de meilleurs résultats contre des équipes sur le papier plus faibles.</p>
             <div class="feature-caveat">Groupes constitués à partir du classement final : les six meilleurs adversaires de Brest, puis les onze autres équipes.</div>
           </div>
           <div class="opponent-comparison">
@@ -163,7 +164,7 @@ function scrollTo(id: string) {
 
       <section class="section-wrap analysis-section split-section" id="domicile">
         <div class="section-label"><span>04</span> DOMICILE / EXTÉRIEUR</div>
-        <div class="section-heading-row"><div><h2>Plus de tirs à domicile,<br /><em>plus d'efficacité dehors.</em></h2></div><p>Le profil offensif varie selon le lieu du match. À domicile, Brest tente davantage. À l'extérieur, il conserve presque le même nombre de tirs cadrés et convertit mieux ses tentatives.</p></div>
+        <div class="section-heading-row"><div><h2>Plus de tirs à domicile,<br /><em>plus d'efficacité à l'extérieur.</em></h2></div><p>Le profil offensif varie selon le lieu du match. À domicile, Brest tente davantage. À l'extérieur, il conserve presque le même nombre de tirs cadrés et convertit mieux ses tentatives.</p></div>
         <div class="legend-row"><span><i class="legend-home"></i> Domicile</span><span><i class="legend-away"></i> Extérieur</span></div>
         <div class="comparison-charts">
           <div class="metric-compare" v-for="item in barsHomeAway" :key="item.label">
